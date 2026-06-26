@@ -57,6 +57,8 @@
   observeReveal('.enq-item', 'delay-1');
   observeReveal('.prog-sidebar');
   observeReveal('.hero-split-content');
+  observeReveal('.gallery-item', 'delay-1');
+  observeReveal('.blog-card', 'delay-1');
 
   /* Stagger: each item in a grid gets incremental delay */
   const applyStagger = (containerSel, itemSel, baseDelay = 0.05) => {
@@ -78,6 +80,8 @@
   applyStagger('.careers-grid', '.career-card');
   applyStagger('.enq-grid', '.enq-item');
   applyStagger('.test-grid', '.test-item');
+  applyStagger('.gallery-grid', '.gallery-item');
+  applyStagger('.blog-grid', '.blog-card');
 
   /* IntersectionObserver for reveal */
   if ('IntersectionObserver' in window) {
@@ -163,6 +167,22 @@
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- Filter tabs ---------- */
+  document.querySelectorAll('.filter-tabs').forEach(tabs => {
+    tabs.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        const grid = tabs.parentElement.querySelector('.filter-grid') || tabs.nextElementSibling;
+        if (!grid) return;
+        grid.querySelectorAll('[data-category]').forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+        });
+      });
     });
   });
 
